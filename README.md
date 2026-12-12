@@ -15,6 +15,17 @@
 
 ---
 
+## Hackathon & Organizer
+
+- **Event:** [AI BuildFest 2026](https://unstop.com/hackathons/ai-buildfest-2026-frontend-arena-1774417) — 48-Hour Online AI Hackathon
+- **Organized by:** **Frontend Arena** in collaboration with **Adaption**
+- **Dates:** December 10–12, 2026
+- **Domain:** Applied AI · Model Training & Evaluation
+- **Track & Problem Statement:** **Track 01 – AI for Trust & Security** (`PS 01: Intelligent Detection of Fraudulent Job & Internship Opportunities`)
+- **Theme:** *Own Your AI — Train a Model That Solves a Real Problem*
+
+---
+
 ## Problem Statement
 
 With the rapid growth of online recruitment platforms, students and job seekers are increasingly targeted by fake job postings, fraudulent internship offers, and misleading recruitment advertisements. These scams lead to financial exploitation, upfront fee fraud, and identity theft.
@@ -107,30 +118,6 @@ Next.js 15 + Tailwind CSS v4 Frontend (frontend/)
 | `GET` | `/api/examples` | Preloaded sample postings for quick evaluation |
 | `POST` | `/api/analyze` | Analyze structured job fields or raw pasted text |
 | `POST` | `/api/analyze-file` | Validate, extract text, and analyze uploaded PDF/PNG/JPEG/TXT files |
-
----
-
-## Local Setup & Verification
-
-### 1. Train the AI Model *(optional — pre-trained artifacts included)*
-```bash
-python backend/ml/train_model.py
-```
-
-### 2. Start the FastAPI Backend
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-### 3. Start the Next.js Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:3000` in your browser.
 
 ---
 
