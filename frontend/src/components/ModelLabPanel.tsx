@@ -3,7 +3,32 @@
 import { BarChart3, Cpu, Database } from "lucide-react";
 import type { ModelCard } from "@/types/api";
 
-export function ModelLabPanel({ card }: { card: ModelCard | null }) {
+export function ModelLabPanel({
+  card,
+  error,
+  onRetry,
+}: {
+  card: ModelCard | null;
+  error?: string | null;
+  onRetry?: () => void;
+}) {
+  if (error) {
+    return (
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-8 text-center">
+        <p className="text-sm text-amber-200">{error}</p>
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+          >
+            Retry
+          </button>
+        )}
+      </div>
+    );
+  }
+
   if (!card) {
     return (
       <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center text-slate-400">

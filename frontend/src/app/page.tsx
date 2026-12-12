@@ -6,7 +6,7 @@ import { ResultPanel } from "@/components/ResultPanel";
 import { ModelLabPanel } from "@/components/ModelLabPanel";
 import type { AnalyzeResponse, ModelCard } from "@/types/api";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
 
 interface ExampleItem {
   id: string;
@@ -37,9 +37,21 @@ export default function HomePage() {
   const [requirements, setRequirements] = useState("");
   const [examples, setExamples] = useState<ExampleItem[]>([]);
   const [modelCard, setModelCard] = useState<ModelCard | null>(null);
+  const [modelError, setModelError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  function loadModelMetrics() {
+    setModelError(null);
+    fetch(`${API_BASE}/api/model-metrics`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((d) => setModelCard(d))
+      .catch(() => setModelError("Backend is waking up or unreachable. Click Retry in a few seconds."));
+  }
 
   useEffect(() => {
     fetch(`${API_BASE}/api/examples`)
@@ -47,10 +59,7 @@ export default function HomePage() {
       .then((d) => setExamples(d.examples || []))
       .catch(() => {});
 
-    fetch(`${API_BASE}/api/model-metrics`)
-      .then((r) => r.json())
-      .then((d) => setModelCard(d))
-      .catch(() => {});
+    loadModelMetrics();
   }, []);
 
   function applyExample(ex: ExampleItem) {
@@ -63,6 +72,7 @@ export default function HomePage() {
     setApplicationUrl(ex.data.application_url);
     setDescription(ex.data.description);
     setRequirements(ex.data.requirements);
+    setResult(null);
     setError(null);
   }
 
@@ -165,7 +175,7 @@ export default function HomePage() {
       </header>
 
       {tab === "model-lab" ? (
-        <ModelLabPanel card={modelCard} />
+        <ModelLabPanel card={modelCard} error={modelError} onRetry={loadModelMetrics} />
       ) : (
         <div className="space-y-8">
           {/* Form Card */}

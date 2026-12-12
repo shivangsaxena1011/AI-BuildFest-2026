@@ -189,6 +189,16 @@ def analyze_posting(req: AnalyzeRequest):
 async def analyze_uploaded_file(file: UploadFile = File(...)):
     content = await file.read()
     mime_type = file.content_type or "application/octet-stream"
+    if mime_type == "application/octet-stream" and file.filename:
+        ext = Path(file.filename).suffix.lower()
+        ext_map = {
+            ".pdf": "application/pdf",
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".txt": "text/plain",
+        }
+        mime_type = ext_map.get(ext, mime_type)
     sha256, payload_warnings = validate_file_bytes(content, mime_type)
     extracted_text, extraction_status = extract_text_from_upload(content, mime_type)
 

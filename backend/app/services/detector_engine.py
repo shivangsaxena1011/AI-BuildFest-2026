@@ -143,8 +143,11 @@ def detect_job_fraud_indicators(
             evidence=[EvidenceItem(evidence_type="urgency_phrase", snippet=h, location="posting_text") for h in urgency_hits],
         ))
 
-    # 7. URL structural checks
-    urls = re.findall(r"https?://[^\s<>\"']+", combined_url_text)
+    # 7. URL structural checks (normalize bare application_url without scheme)
+    app_url_clean = application_url.strip()
+    if app_url_clean and "://" not in app_url_clean and "." in app_url_clean:
+        app_url_clean = f"https://{app_url_clean}"
+    urls = re.findall(r"https?://[^\s<>\"']+", f"{app_url_clean} {full_text}")
     for u in urls[:5]:
         parsed = urlparse(u)
         host = (parsed.hostname or "").lower()

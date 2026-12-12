@@ -119,8 +119,9 @@ def extract_engineered_features(record: dict[str, Any]) -> list[float]:
         lower,
     )))
 
-    # 8-10. URL checks
-    urls_found = re.findall(r"https?://[^\s<>\"']+", f"{url} {full_text}")
+    # 8-10. URL checks (include bare application_url without scheme)
+    normalized_app_url = f"https://{url}" if (url and "://" not in url and "." in url) else url
+    urls_found = re.findall(r"https?://[^\s<>\"']+", f"{normalized_app_url} {full_text}")
     has_url_shortener = 0.0
     has_suspicious_tld = 0.0
     has_raw_ip_url = 0.0
