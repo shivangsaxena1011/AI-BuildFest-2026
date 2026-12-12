@@ -1,0 +1,178 @@
+{
+  "model_name": "JobShield-LogisticRegression",
+  "selected_architecture": "LogisticRegression",
+  "trained_at": "2026-12-12T07:47:50.630945+00:00",
+  "dataset": {
+    "total_samples": 800,
+    "fraud_samples": 400,
+    "legitimate_samples": 400,
+    "archetypes": {
+      "legitimate": 400,
+      "no_interview_direct_offer": 50,
+      "phishing_url_shortener": 50,
+      "kyc_bank_harvesting": 50,
+      "subtle_vague_fake": 50,
+      "upfront_fee": 50,
+      "brand_impersonation_free_email": 50,
+      "inflated_part_time_task": 50,
+      "mlm_starter_kit": 50
+    }
+  },
+  "cv_benchmark": {
+    "LogisticRegression": {
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0
+    },
+    "RandomForest": {
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0
+    },
+    "HybridVotingEnsemble": {
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0
+    }
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        80,
+        0
+      ],
+      [
+        0,
+        80
+      ]
+    ],
+    "test_samples": 160,
+    "train_samples": 640
+  },
+  "top_fraud_signals": [
+    {
+      "feature": "feat:has_messaging_only",
+      "weight": 1.9337
+    },
+    {
+      "feature": "feat:has_url_shortener",
+      "weight": 1.6269
+    },
+    {
+      "feature": "feat:has_urgency_pressure",
+      "weight": 1.5639
+    },
+    {
+      "feature": "feat:has_suspicious_tld",
+      "weight": 1.4535
+    },
+    {
+      "feature": "feat:has_unrealistic_earning",
+      "weight": 1.2735
+    },
+    {
+      "feature": "feat:exclamation_count",
+      "weight": 1.1319
+    },
+    {
+      "feature": "feat:uses_free_email",
+      "weight": 1.0432
+    },
+    {
+      "feature": "feat:has_raw_ip_url",
+      "weight": 1.0312
+    },
+    {
+      "feature": "feat:digit_ratio",
+      "weight": 0.965
+    },
+    {
+      "feature": "feat:has_upfront_fee",
+      "weight": 0.8435
+    },
+    {
+      "feature": "feat:has_sensitive_kyc_request",
+      "weight": 0.7205
+    },
+    {
+      "feature": "feat:has_no_interview",
+      "weight": 0.5029
+    },
+    {
+      "feature": "word:your",
+      "weight": 0.3468
+    },
+    {
+      "feature": "word:immediate",
+      "weight": 0.3175
+    },
+    {
+      "feature": "word:bank",
+      "weight": 0.2852
+    }
+  ],
+  "top_legitimate_signals": [
+    {
+      "feature": "feat:has_structured_interview",
+      "weight": -2.7
+    },
+    {
+      "feature": "feat:uppercase_ratio",
+      "weight": -1.1399
+    },
+    {
+      "feature": "feat:has_company_info",
+      "weight": -0.9204
+    },
+    {
+      "feature": "word:round",
+      "weight": -0.3083
+    },
+    {
+      "feature": "feat:has_corporate_email",
+      "weight": -0.2656
+    },
+    {
+      "feature": "word:kubernetes",
+      "weight": -0.2516
+    },
+    {
+      "feature": "word:end",
+      "weight": -0.2301
+    },
+    {
+      "feature": "word:docker",
+      "weight": -0.2261
+    },
+    {
+      "feature": "word:python fastapi",
+      "weight": -0.2179
+    },
+    {
+      "feature": "word:fastapi",
+      "weight": -0.2179
+    },
+    {
+      "feature": "word:in",
+      "weight": -0.2148
+    },
+    {
+      "feature": "word:python",
+      "weight": -0.212
+    },
+    {
+      "feature": "word:engineer",
+      "weight": -0.189
+    },
+    {
+      "feature": "word:sql",
+      "weight": -0.1738
+    },
+    {
+      "feature": "word:sql and",
+      "weight": -0.1639
+    }
+  ]
+}
