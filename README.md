@@ -85,8 +85,6 @@ Next.js 15 + Tailwind CSS v4 Frontend (frontend/)
 │   │   ├── train_model.py              # 5-fold CV benchmarking & artifact export
 │   │   ├── data/                       # Training dataset CSV
 │   │   └── artifacts/                  # Trained .joblib models & model_card.json
-│   ├── tests/
-│   │   └── test_jobshield.py           # Automated pytest integration & edge-case suite
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
@@ -133,11 +131,6 @@ npm install
 npm run dev
 ```
 Open `http://localhost:3000` in your browser.
-
-### 4. Run Automated Tests
-```bash
-python -m pytest backend/tests/test_jobshield.py -v
-```
 
 ---
 
